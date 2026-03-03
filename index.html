@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist Fiesta</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: #e4e4e7;
+            min-height: 100vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+            background: linear-gradient(135deg, #1a0533 0%, #0d1117 50%, #0a1628 100%);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: #a1a1aa;
+            font-size: 1rem;
+        }
+
+        .hero .count {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.4rem 1rem;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            color: #c4b5fd;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #c4b5fd;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .song-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .song {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .song:hover {
+            background: #1f1f23;
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .song-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .song-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fafafa;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-artist {
+            font-size: 0.8rem;
+            color: #71717a;
+            margin-top: 0.15rem;
+        }
+
+        .song-link {
+            flex-shrink: 0;
+            margin-left: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .song-link:hover {
+            background: linear-gradient(135deg, #6d28d9, #9333ea);
+            transform: scale(1.05);
+        }
+
+        .artist-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .artist-card:hover {
+            background: #1f1f23;
+            border-color: rgba(244, 114, 182, 0.3);
+        }
+
+        .artist-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fafafa;
+        }
+
+        .artist-link {
+            flex-shrink: 0;
+            margin-left: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #db2777, #f472b6);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .artist-link:hover {
+            background: linear-gradient(135deg, #be185d, #ec4899);
+            transform: scale(1.05);
+        }
+
+        .search-box {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 1rem 0;
+            background: #0a0a0a;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            padding-left: 2.5rem;
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            border-radius: 0.75rem;
+            color: #fafafa;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #7c3aed;
+        }
+
+        .search-box input::placeholder {
+            color: #52525b;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #52525b;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #3f3f46;
+            font-size: 0.8rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .song, .artist-card {
+                padding: 0.6rem 0.75rem;
+            }
+            .song-link, .artist-link {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Playlist Fiesta</h1>
+        <p>Canciones pedidas por todos</p>
+        <span class="count" id="count"></span>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <div class="search-wrapper">
+                <span class="search-icon">&#128269;</span>
+                <input type="text" id="search" placeholder="Buscar cancion o artista..." autocomplete="off">
+            </div>
+        </div>
+
+        <div class="section-title">Canciones</div>
+        <div class="song-list" id="songs">
+            <div class="song" data-search="hoy volvi a verte el retutu">
+                <div class="song-info"><div class="song-name">Hoy volvi a verte</div><div class="song-artist">El Retutu</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Hoy+volv%C3%AD+a+verte+El+Retutu" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="punaladas lauta">
+                <div class="song-info"><div class="song-name">Punaladas</div><div class="song-artist">Lauta</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Pu%C3%B1aladas+Lauta" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="ohh baby trueno">
+                <div class="song-info"><div class="song-name">Ohh Baby</div><div class="song-artist">Trueno</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Ohh+Baby+Trueno" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la ninera ax13">
+                <div class="song-info"><div class="song-name">La Ninera</div><div class="song-artist">Ax13</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Ni%C3%B1era+Ax13" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tan solita los jiros">
+                <div class="song-info"><div class="song-name">Tan Solita</div><div class="song-artist">Los Jiros</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tan+Solita+Los+Jiros" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la boca mau y ricky">
+                <div class="song-info"><div class="song-name">La Boca</div><div class="song-artist">Mau y Ricky</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Boca+Mau+y+Ricky" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la morocha">
+                <div class="song-info"><div class="song-name">La Morocha</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Morocha+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="el beso del vago">
+                <div class="song-info"><div class="song-name">El Beso del Vago</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=El+Beso+del+Vago" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="ya no vuelvas la konga">
+                <div class="song-info"><div class="song-name">Ya No Vuelvas</div><div class="song-artist">La Konga</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Ya+No+Vuelvas+La+Konga" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="quevedo bzrp session 52 bizarrap">
+                <div class="song-info"><div class="song-name">Bzrp Session 52</div><div class="song-artist">Quevedo, Bizarrap</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Quevedo+Bizarrap+Session+52" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="quevedo bzrp session 66 bizarrap">
+                <div class="song-info"><div class="song-name">Bzrp Session 66</div><div class="song-artist">Quevedo, Bizarrap</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Quevedo+Bizarrap+Session+66" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="cae el sol los bonnitos">
+                <div class="song-info"><div class="song-name">Cae el Sol</div><div class="song-artist">Los Bonnitos</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Cae+el+Sol+Los+Bonnitos" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="capaz merengeton alle yorghaki">
+                <div class="song-info"><div class="song-name">Capaz (Merengeton)</div><div class="song-artist">Alle, Yorghaki</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Capaz+merengueton+Alle+Yorghaki" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="misterioso cumbia">
+                <div class="song-info"><div class="song-name">Misterioso</div><div class="song-artist">Cumbia</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Misterioso+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="yo uso visera">
+                <div class="song-info"><div class="song-name">Yo Uso Visera</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Yo+Uso+Visera+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="una noche mas tini">
+                <div class="song-info"><div class="song-name">Una Noche Mas</div><div class="song-artist">Tini</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Una+Noche+M%C3%A1s+Tini" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="el tano pastita pibes chorros">
+                <div class="song-info"><div class="song-name">El Tano Pastita</div><div class="song-artist">Pibes Chorros</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=El+Tano+Pastita+Pibes+Chorros" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="kulikitaca">
+                <div class="song-info"><div class="song-name">Kulikitaca</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Kulikitaca" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tambo tambo la cumbita">
+                <div class="song-info"><div class="song-name">Tambo Tambo</div><div class="song-artist">La Cumbita</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tambo+Tambo+La+Cumbita" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="memories david guetta">
+                <div class="song-info"><div class="song-name">Memories</div><div class="song-artist">David Guetta</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Memories+David+Guetta" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tel aviv ya habibi tel aviv">
+                <div class="song-info"><div class="song-name">Tel Aviv Ya Habibi Tel Aviv</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tel+Aviv+Ya+Habibi+Tel+Aviv" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la cumbia de los trapos">
+                <div class="song-info"><div class="song-name">La Cumbia de los Trapos</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Cumbia+de+los+Trapos" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la villa cumbia">
+                <div class="song-info"><div class="song-name">La Villa</div><div class="song-artist">Cumbia</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Villa+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="i gotta feeling black eyed peas">
+                <div class="song-info"><div class="song-name">I Gotta Feeling</div><div class="song-artist">Black Eyed Peas</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=I+Gotta+Feeling+Black+Eyed+Peas" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="a pelo tusiwarrios">
+                <div class="song-info"><div class="song-name">A Pelo</div><div class="song-artist">Tusiwarrios</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=A+Pelo+Tusiwarrios" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="quizas reggaeton">
+                <div class="song-info"><div class="song-name">Quizas</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Quiz%C3%A1s+reggaeton" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="ella remix">
+                <div class="song-info"><div class="song-name">Ella Remix</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Ella+Remix" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tu jardin con enanitos cumbia">
+                <div class="song-info"><div class="song-name">Tu Jardin con Enanitos</div><div class="song-artist">Cumbia</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tu+Jard%C3%ADn+con+Enanitos+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="vos de bebe los gds">
+                <div class="song-info"><div class="song-name">Vos de Bebe</div><div class="song-artist">Los GDS</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Vos+de+Beb%C3%A9+Los+GDS" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="mala fama malafamero">
+                <div class="song-info"><div class="song-name">Mala Fama</div><div class="song-artist">Mala Fama</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Mala+Fama+malafamero" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="si esta casa hablara los del fuego">
+                <div class="song-info"><div class="song-name">Si Esta Casa Hablara</div><div class="song-artist">Los del Fuego</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Si+Esta+Casa+Hablara+Los+del+Fuego" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="session guaratech kid wazi">
+                <div class="song-info"><div class="song-name">Session Guaratech</div><div class="song-artist">Kid Wazi</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Session+Guaratech+Kid+Wazi" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="cake by the ocean dnce">
+                <div class="song-info"><div class="song-name">Cake by the Ocean</div><div class="song-artist">DNCE</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Cake+by+the+Ocean+DNCE" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="rebolea remix">
+                <div class="song-info"><div class="song-name">Rebolea Remix</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Rebolea+Remix" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="pensando como fui tan gil">
+                <div class="song-info"><div class="song-name">Pensando Como Fui Tan Gil</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Pensando+C%C3%B3mo+Fui+Tan+Gil" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="como yo le doy don miguelo">
+                <div class="song-info"><div class="song-name">Como Yo Le Doy</div><div class="song-artist">Don Miguelo</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Como+Yo+Le+Doy+Don+Miguelo" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="como te lo digo grupo comanche">
+                <div class="song-info"><div class="song-name">Como Te Lo Digo</div><div class="song-artist">Grupo Comanche</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Como+Te+Lo+Digo+Grupo+Comanche" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="drop it like its hot snoop dogg">
+                <div class="song-info"><div class="song-name">Drop It Like It's Hot</div><div class="song-artist">Snoop Dogg</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Drop+It+Like+Its+Hot+Snoop+Dogg" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="caraluna bacilos">
+                <div class="song-info"><div class="song-name">Caraluna</div><div class="song-artist">Bacilos</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Caraluna+Bacilos" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la plena cumbia">
+                <div class="song-info"><div class="song-name">La Plena</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Plena+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="no tiene sentido">
+                <div class="song-info"><div class="song-name">No Tiene Sentido</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=No+Tiene+Sentido" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="sin bombacha cumbia">
+                <div class="song-info"><div class="song-name">Sin Bombacha</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Sin+Bombacha+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="el bombon asesino">
+                <div class="song-info"><div class="song-name">El Bombon Asesino</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=El+Bomb%C3%B3n+Asesino" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="uwaie version cumbia max carra">
+                <div class="song-info"><div class="song-name">Uwaie (Version Cumbia)</div><div class="song-artist">Max Carra</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Uwaie+versi%C3%B3n+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="soy favela la t y la m">
+                <div class="song-info"><div class="song-name">Soy Favela</div><div class="song-artist">La T y La M</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Soy+Favela+La+T+y+La+M" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="dtmf bad bunny">
+                <div class="song-info"><div class="song-name">DTMF</div><div class="song-artist">Bad Bunny</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=DTMF+Bad+Bunny" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tengo un feeling pepu">
+                <div class="song-info"><div class="song-name">Tengo un Feeling</div><div class="song-artist">Pepu</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tengo+un+Feeling+Pepu" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="coracao r dawe">
+                <div class="song-info"><div class="song-name">Coracao</div><div class="song-artist">R.Dawe</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Cora%C3%A7%C3%A3o+R+Dawe" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="far away pepu">
+                <div class="song-info"><div class="song-name">Far Away</div><div class="song-artist">Pepu</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Far+Away+Pepu" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="givenchy duki">
+                <div class="song-info"><div class="song-name">Givenchy</div><div class="song-artist">Duki</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Givenchy+Duki" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="goteo duki">
+                <div class="song-info"><div class="song-name">Goteo</div><div class="song-artist">Duki</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Goteo+Duki" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="she dont give a fo duki">
+                <div class="song-info"><div class="song-name">She Don't Give a Fo</div><div class="song-artist">Duki</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=She+Dont+Give+a+Fo+Duki" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="el potro rodrigo a2000">
+                <div class="song-info"><div class="song-name">El Potro (Disco A2000)</div><div class="song-artist">Rodrigo</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Rodrigo+El+Potro+A2000" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="yo soy ricardo fort">
+                <div class="song-info"><div class="song-name">Yo Soy Ricardo Fort</div><div class="song-artist">Ricardo Fort</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Yo+Soy+Ricardo+Fort" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="stay with me miki matsubara mayonaka no door">
+                <div class="song-info"><div class="song-name">Stay With Me (Mayonaka no Door)</div><div class="song-artist">Miki Matsubara</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Stay+With+Me+Miki+Matsubara" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="el meneaito">
+                <div class="song-info"><div class="song-name">El Meneaito</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=El+Meneaito" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="de reversa mami">
+                <div class="song-info"><div class="song-name">De Reversa Mami</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=De+Reversa+Mami" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="sabroson">
+                <div class="song-info"><div class="song-name">Sabroson</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Sabros%C3%B3n" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="lambada">
+                <div class="song-info"><div class="song-name">Lambada</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Lambada" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="loquita los turros">
+                <div class="song-info"><div class="song-name">Loquita</div><div class="song-artist">Los Turros</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Loquita+Los+Turros" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la villa ryan castro">
+                <div class="song-info"><div class="song-name">La Villa</div><div class="song-artist">Ryan Castro</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Villa+Ryan+Castro" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="cachita montaner">
+                <div class="song-info"><div class="song-name">Cachita</div><div class="song-artist">Montaner</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Cachita+Montaner" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="pobre diabla">
+                <div class="song-info"><div class="song-name">Pobre Diabla</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Pobre+Diabla" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la vecinita quiere antojo">
+                <div class="song-info"><div class="song-name">La Vecinita Quiere Antojo</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Vecinita+Quiere+Antojo" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la champions liga cumbia">
+                <div class="song-info"><div class="song-name">La Champions Liga</div><div class="song-artist">Cumbia</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Champions+Liga+cumbia" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="djadja aya nakamura">
+                <div class="song-info"><div class="song-name">Djadja</div><div class="song-artist">Aya Nakamura</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Djadja+Aya+Nakamura" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="enamorados fabian fattorini">
+                <div class="song-info"><div class="song-name">Enamorados</div><div class="song-artist">Fabian Fattorini</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Enamorados+Fabi%C3%A1n+Fattorini" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="let it be the beatles">
+                <div class="song-info"><div class="song-name">Let It Be</div><div class="song-artist">The Beatles</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Let+It+Be+Beatles" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="never gonna give you up rick astley">
+                <div class="song-info"><div class="song-name">Never Gonna Give You Up</div><div class="song-artist">Rick Astley</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Never+Gonna+Give+You+Up+Rick+Astley" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="last train to london elo">
+                <div class="song-info"><div class="song-name">Last Train to London</div><div class="song-artist">ELO</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Last+Train+to+London+ELO" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="stayin alive bee gees">
+                <div class="song-info"><div class="song-name">Stayin' Alive</div><div class="song-artist">Bee Gees</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Stayin+Alive+Bee+Gees" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="bette davis eyes kim carnes">
+                <div class="song-info"><div class="song-name">Bette Davis Eyes</div><div class="song-artist">Kim Carnes</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Bette+Davis+Eyes+Kim+Carnes" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="me vas a extranar damas gratis">
+                <div class="song-info"><div class="song-name">Me Vas a Extranar</div><div class="song-artist">Damas Gratis</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Me+Vas+a+Extra%C3%B1ar+Damas+Gratis" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="yo no soy tu marido">
+                <div class="song-info"><div class="song-name">Yo No Soy Tu Marido</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Yo+No+Soy+Tu+Marido" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="dile don omar">
+                <div class="song-info"><div class="song-name">Dile</div><div class="song-artist">Don Omar</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Dile+Don+Omar" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la cocotera">
+                <div class="song-info"><div class="song-name">La Cocotera</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Cocotera" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la cachaca">
+                <div class="song-info"><div class="song-name">La Cachaca</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Cachaca" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="las culisueltas">
+                <div class="song-info"><div class="song-name">Las Culisueltas</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Las+Culisueltas" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="despacito luis fonsi">
+                <div class="song-info"><div class="song-name">Despacito</div><div class="song-artist">Luis Fonsi</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Despacito+Luis+Fonsi" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la bicicleta shakira carlos vives">
+                <div class="song-info"><div class="song-name">La Bicicleta</div><div class="song-artist">Shakira, Carlos Vives</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Bicicleta+Shakira+Carlos+Vives" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la bomba king africa">
+                <div class="song-info"><div class="song-name">La Bomba</div><div class="song-artist">King Africa</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+Bomba+King+Africa" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="salta king africa">
+                <div class="song-info"><div class="song-name">Salta</div><div class="song-artist">King Africa</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Salta+King+Africa" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="te ves buena el general">
+                <div class="song-info"><div class="song-name">Te Ves Buena</div><div class="song-artist">El General</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Te+Ves+Buena+El+General" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tiburon proyecto uno">
+                <div class="song-info"><div class="song-name">Tiburon</div><div class="song-artist">Proyecto Uno</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tibur%C3%B3n+Proyecto+Uno" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tacata tacabro">
+                <div class="song-info"><div class="song-name">Tacata</div><div class="song-artist">Tacabro</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tacat%C3%A1+Tacabro" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="mi sexy chambelan">
+                <div class="song-info"><div class="song-name">Mi Sexy Chambelan</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Mi+Sexy+Chambel%C3%A1n" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="menea tu chapa">
+                <div class="song-info"><div class="song-name">Menea Tu Chapa</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Menea+Tu+Chapa" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="papi chulo lorna">
+                <div class="song-info"><div class="song-name">Papi Chulo</div><div class="song-artist">Lorna</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Papi+Chulo+Lorna" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="poputona">
+                <div class="song-info"><div class="song-name">Poputona</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Poputona" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="baccardi king africa">
+                <div class="song-info"><div class="song-name">Baccardi</div><div class="song-artist">King Africa</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Baccardi+King+Africa" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="coco jambo mr president">
+                <div class="song-info"><div class="song-name">Coco Jambo</div><div class="song-artist">Mr. President</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Coco+Jambo+Mr+President" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="levantando las manos">
+                <div class="song-info"><div class="song-name">Levantando las Manos</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Levantando+las+Manos" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="duraznito los pibes chorros">
+                <div class="song-info"><div class="song-name">Duraznito</div><div class="song-artist">Los Pibes Chorros</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Duraznito+Los+Pibes+Chorros" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="el gato volador">
+                <div class="song-info"><div class="song-name">El Gato Volador</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=El+Gato+Volador" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="llego tu papi sabroso">
+                <div class="song-info"><div class="song-name">Llego Tu Papi</div><div class="song-artist">Sabroso</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Lleg%C3%B3+Tu+Papi+Sabroso" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="hashtag tetas paco catriel">
+                <div class="song-info"><div class="song-name">Hashtag Tetas</div><div class="song-artist">Paco y Catriel</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Hashtag+Tetas+Paco+Catriel" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="movidito movidito">
+                <div class="song-info"><div class="song-name">Movidito Movidito</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Movidito+Movidito" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="estoy saliendo con un chabon los sultanes">
+                <div class="song-info"><div class="song-name">Estoy Saliendo con un Chabon</div><div class="song-artist">Los Sultanes</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Estoy+Saliendo+con+un+Chabon+Los+Sultanes" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="la ultima vez bad bunny">
+                <div class="song-info"><div class="song-name">La Ultima Vez</div><div class="song-artist">Bad Bunny</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=La+%C3%9Altima+Vez+Bad+Bunny" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="castillo azul">
+                <div class="song-info"><div class="song-name">Castillo Azul</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Castillo+Azul" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tu vas sin rels b">
+                <div class="song-info"><div class="song-name">Tu Vas Sin</div><div class="song-artist">Rels B</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tu+Vas+Sin+Rels+B" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="rkt ysy a">
+                <div class="song-info"><div class="song-name">RKT</div><div class="song-artist">YSY A</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=RKT+YSY+A" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="don miranda">
+                <div class="song-info"><div class="song-name">Don</div><div class="song-artist">Miranda</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Don+Miranda" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="besos mojados wisin y yandel">
+                <div class="song-info"><div class="song-name">Besos Mojados</div><div class="song-artist">Wisin y Yandel</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Besos+Mojados+Wisin+y+Yandel" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="sara perche ti amo ricchi e poveri">
+                <div class="song-info"><div class="song-name">Sara Perche Ti Amo</div><div class="song-artist">Ricchi e Poveri</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Sar%C3%A0+Perch%C3%A9+Ti+Amo+Ricchi+e+Poveri" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="alors on danse stromae">
+                <div class="song-info"><div class="song-name">Alors On Danse</div><div class="song-artist">Stromae</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Alors+On+Danse+Stromae" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="cuando no era cantante remix">
+                <div class="song-info"><div class="song-name">Cuando No Era Cantante (Remix)</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Cuando+No+Era+Cantante+Remix" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="mil preguntas q lokura luck ra">
+                <div class="song-info"><div class="song-name">Mil Preguntas</div><div class="song-artist">Q'Lokura, Luck Ra</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Mil+Preguntas+Q+Lokura+Luck+Ra" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="tu principe reggaeton">
+                <div class="song-info"><div class="song-name">Tu Principe</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Tu+Pr%C3%ADncipe+reggaeton" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="baile inolvidable">
+                <div class="song-info"><div class="song-name">Baile Inolvidable</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Baile+Inolvidable" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="ocho cuarenta rodrigo">
+                <div class="song-info"><div class="song-name">Ocho Cuarenta</div><div class="song-artist">Rodrigo</div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Ocho+Cuarenta+Rodrigo" target="_blank">Escuchar</a>
+            </div>
+            <div class="song" data-search="parte y choque">
+                <div class="song-info"><div class="song-name">Parte y Choque</div><div class="song-artist"></div></div>
+                <a class="song-link" href="https://music.youtube.com/search?q=Parte+y+Choque" target="_blank">Escuchar</a>
+            </div>
+        </div>
+
+        <div class="section-title">Artistas pedidos (pone lo que quieras de ellos)</div>
+        <div class="song-list" id="artists">
+            <div class="artist-card" data-search="luck ra">
+                <div class="artist-name">Luck Ra</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Luck+Ra" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="bad bunny">
+                <div class="artist-name">Bad Bunny</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Bad+Bunny" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="tini">
+                <div class="artist-name">Tini</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Tini" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="daddy yankee">
+                <div class="artist-name">Daddy Yankee</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Daddy+Yankee" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="don omar">
+                <div class="artist-name">Don Omar</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Don+Omar" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="wisin y yandel">
+                <div class="artist-name">Wisin y Yandel</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Wisin+y+Yandel" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="rodrigo cuarteto">
+                <div class="artist-name">Rodrigo</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Rodrigo+cuarteto" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="la konga">
+                <div class="artist-name">La Konga</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=La+Konga" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="los palmeras">
+                <div class="artist-name">Los Palmeras</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Los+Palmeras" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="los del fuego">
+                <div class="artist-name">Los del Fuego</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Los+del+Fuego" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="chapa c">
+                <div class="artist-name">Chapa C</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Chapa+C" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="osuna reggaeton">
+                <div class="artist-name">Osuna</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Osuna+reggaeton" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="18 kilates">
+                <div class="artist-name">18 Kilates</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=18+Kilates" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="miranda banda argentina">
+                <div class="artist-name">Miranda</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Miranda+banda+argentina" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="lali">
+                <div class="artist-name">Lali</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Lali" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="emilia mernes">
+                <div class="artist-name">Emilia</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Emilia+Mernes" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="la joaqui">
+                <div class="artist-name">La Joaqui</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=La+Joaqui" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="becerra">
+                <div class="artist-name">Becerra</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Becerra" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="one direction">
+                <div class="artist-name">One Direction</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=One+Direction" target="_blank">Ver artista</a>
+            </div>
+            <div class="artist-card" data-search="depeche mode">
+                <div class="artist-name">Depeche Mode</div>
+                <a class="artist-link" href="https://music.youtube.com/search?q=Depeche+Mode" target="_blank">Ver artista</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Playlist armada con las canciones que pidieron todos
+    </div>
+
+    <script>
+        // Count songs
+        const songs = document.querySelectorAll('#songs .song');
+        const artists = document.querySelectorAll('#artists .artist-card');
+        document.getElementById('count').textContent = songs.length + ' canciones + ' + artists.length + ' artistas';
+
+        // Search
+        const searchInput = document.getElementById('search');
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            document.querySelectorAll('.song, .artist-card').forEach(function(el) {
+                const searchData = el.getAttribute('data-search') || '';
+                const textContent = el.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const match = searchData.includes(query) || textContent.includes(query);
+                el.classList.toggle('hidden', !match);
+            });
+        });
+    </script>
+</body>
+</html>
